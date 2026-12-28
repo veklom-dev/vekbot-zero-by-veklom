@@ -1,0 +1,6 @@
+{
+  "name": "VekBot-Zero & Veklom Fabric",
+  "description": "Zero-Trust Local Consequence Operating Fabric with 3D Spatial Cockpit, SQLite WAL Delta Store, vChip Optical Matrix, and Base L2 Settlement Sink",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

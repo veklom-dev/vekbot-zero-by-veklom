@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/v2/config.json",
+  "productName": "VEKBOT",
+  "version": "1.0.0",
+  "identifier": "com.veklom.vekbot",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:3000",
+    "beforeDevCommand": "npm run build",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* https://api.veklom.com; img-src 'self' data: blob:;"
+    },
+    "windows": [
+      {
+        "title": "VEKBOT - 3D Spatial Consequence Workspace",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 720,
+        "resizable": true,
+        "fullscreen": false,
+        "transparent": false,
+        "decorations": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/virtualdb-proxy",
+      "binaries/lockerphycer-engine",
+      "binaries/vchip-validator"
+    ]
+  }
+}

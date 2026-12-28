@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #08090b;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* 4 Pure-CSS Drafting-Grid Spatial Themes (radial depth + 20px micro-dot matrix + 60px hairline grid) */
+  .stage-drafting-green {
+    background-color: #061310;
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.14), transparent 44%),
+      radial-gradient(circle at 82% 78%, rgba(20, 184, 166, 0.11), transparent 46%),
+      linear-gradient(to right, rgba(52, 211, 153, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(52, 211, 153, 0.09) 1px, transparent 1px),
+      radial-gradient(rgba(110, 231, 183, 0.22) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      60px 60px,
+      60px 60px,
+      20px 20px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px, 0 0;
+  }
+
+  .stage-midnight-slate {
+    background-color: #090e1a;
+    background-image:
+      radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.13), transparent 45%),
+      radial-gradient(circle at 78% 82%, rgba(99, 102, 241, 0.12), transparent 48%),
+      linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+      radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      60px 60px,
+      60px 60px,
+      20px 20px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px, 0 0;
+  }
+
+  .stage-clean-obsidian {
+    background-color: #07080a;
+    background-image:
+      radial-gradient(circle at 50% 24%, rgba(248, 250, 252, 0.06), transparent 52%),
+      radial-gradient(circle at 80% 85%, rgba(226, 232, 240, 0.04), transparent 45%),
+      linear-gradient(to right, rgba(248, 250, 252, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(248, 250, 252, 0.075) 1px, transparent 1px),
+      radial-gradient(rgba(248, 250, 252, 0.2) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      60px 60px,
+      60px 60px,
+      20px 20px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px, 0 0;
+  }
+
+  .stage-blueprint-steel {
+    background-color: #071426;
+    background-image:
+      radial-gradient(circle at 16% 24%, rgba(56, 189, 248, 0.16), transparent 46%),
+      radial-gradient(circle at 84% 76%, rgba(14, 165, 233, 0.12), transparent 44%),
+      linear-gradient(to right, rgba(125, 211, 252, 0.11) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(125, 211, 252, 0.11) 1px, transparent 1px),
+      radial-gradient(rgba(186, 230, 253, 0.25) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      60px 60px,
+      60px 60px,
+      20px 20px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px, 0 0;
+  }
+
+  /* Animated orthogonal SVG bus flow */
+  @keyframes veklomBusFlow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  .animate-bus-flow {
+    animation: veklomBusFlow 1.2s linear infinite;
+  }
+}

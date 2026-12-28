@@ -1,0 +1,353 @@
+# Master Engineering Blueprint & Frozen-Milestone Implementation Plan
+**Target Architecture**: Sovereign Control Deck (VekBot-Zero) + Zero-Trust Local Consequence Runtime + Base L2 Settlement Sink  
+**Execution Directive**: Strict Sequential Freeze Architecture. Each milestone contains its explicit code specifications, deterministic validation tests, and an immutable freeze gate. A milestone must achieve 100% test green with zero mocks before freezing and converging into the next tier.
+
+---
+
+```
+                                  MASTER INTEGRATION PIPELINE
+                                  
+  ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+  │   MILESTONE 1   │       │   MILESTONE 2   │       │   MILESTONE 3   │       │   MILESTONE 4   │
+  │  Core Invariant │ ──▶── │ Local Execution │ ──▶── │ Optical Bridge  │ ──▶── │ On-Chain Sink & │
+  │    & JCS Spec   │       │  & VirtualDB    │       │  & vChip Quorum │       │ Slashing Gate   │
+  └────────┬────────┘       └────────┬────────┘       └────────┬────────┘       └────────┬────────┘
+           │                         │                         │                         │
+      [FREEZE 01]               [FREEZE 02]               [FREEZE 03]               [FREEZE 04]
+           │                         │                         │                         │
+           └─────────────────────────┼─────────────────────────┴─────────────────────────┘
+                                     ▼
+  ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+  │   MILESTONE 5   │       │   MILESTONE 6   │       │   MILESTONE 7   │       │   MILESTONE 8   │
+  │ FRE 902 Evidence│ ──▶── │ Local Telemetry │ ──▶── │ 3D Spatial HUD  │ ──▶── │ End-to-End Test │
+  │  Export Engine  │       │   Daemon/IPC    │       │  (VekBot UI)    │       │ Gauntlet & Lock │
+  └────────┬────────┘       └────────┬────────┘       └────────┬────────┘       └────────┬────────┘
+           │                         │                         │                         │
+      [FREEZE 05]               [FREEZE 06]               [FREEZE 07]               [FINAL SEAL]
+```
+
+---
+
+## Milestone 1: Core Mathematical Invariants & Cryptographic Data Types
+**Objective**: Build the deterministic cryptographic schema, canonical byte serializers, and invariant models governing **Law 0: Computational Possession \\(\neq\\) Consequence Authority**.
+
+### 1. What Needs to Be Done
+* Implement strict IETF RFC 8785 JSON Canonicalization Scheme (JCS) deterministic hashing.
+* Define immutable data contracts for capabilities, leases, nonces, and bounded budgets.
+* Implement non-negative consequence models (\\(\Delta C \ge 0\\)) and input validators that intercept `NaN`, `Infinity`, negative floats, null pointers, and sub-cent floating-point salami-slicing fractions (\\(10^{-14}\\), \\(0.005\\)).
+
+### 2. Implementation Specifications
+* **File Structure**:
+  * `core/types/capability.ts`: Type definitions for `CapabilityLease`, `StateDelta`, `EpochNonce`, and `ExecutionReceipt`.
+  * `core/crypto/jcs.ts`: Zero-dependency RFC 8785 canonical stringifier ensuring exact key sorting, float standardization, and deterministic UTF-8 byte ordering.
+  * `core/crypto/signatures.ts`: Ed25519 detached signature generation, verification, and SHA-256 Merkle root computation.
+  * `core/invariants/spend_clamp.ts`: Integer-cent math parser rejecting floats, negative quantities, and unformatted input strings.
+* **Invariant Constraints**:
+  * Any currency or balance field must be represented exclusively as a 64-bit unsigned integer (micro-units/cents).
+  * Hashes must output raw 32-byte buffers or 64-character lowercase hex strings.
+
+### 3. Verification & Test Gauntlet (`npm run test:milestone-1`)
+* **Test 1.1 (RFC 8785 JCS Determinism)**: Test 50 distinct nested JSON payloads with arbitrary key orderings. Ensure canonical serialized byte arrays and SHA-256 hashes match bit-for-bit.
+* **Test 1.2 (Fuzzing Boundary Ingress)**: Pass 18 malformed parameters (`NaN`, `Infinity`, `-Infinity`, `-25.00`, `-0`, `0`, `0.005`, `null`, `undefined`, `{}`, `[]`, `MIN_SAFE_INTEGER`). Confirm all throw `INVALID_CONSEQUENCE_PARAMETER` fail-closed.
+* **Test 1.3 (Ed25519 Cryptographic Verification)**: Benchmark detached signature evaluation across 1,000 runs. Confirm average verification executes in under \\(35\,\mu\text{s}\\).
+
+### 4. Freeze Gate
+* Run `npm run test:milestone-1`. Must pass 100% green with 0 mocks.
+* Run `tsc --noEmit` across `core/`. Must pass with 0 errors.
+* **Freeze Action**: Git tag `milestone-01-invariants-frozen`. Mark directory `core/` as read-only.
+
+---
+
+## Milestone 2: Local Consequence Runtime & VirtualDB Delta Store
+**Objective**: Build the local-first execution substrate that intercepts mutations, preserves production databases, and handles secretless egress.
+
+### 1. What Needs to Be Done
+* Build **VirtualDB's Three-Bucket Delta Store** (Immutable Base Snapshot, Session Write-Delta, and Tombstone/Deleted-Key bucket) utilizing SQLite WAL interception.
+* Implement the **Six-Stage Sequential Execution Topology**:
+  `01 Need` \\(\to\\) `02 CAPPO Authority` \\(\to\\) `03 LockerPhycer` \\(\to\\) `04 CAPPO Authorization` \\(\to\\) `05 cAPI/VLink` \\(\to\\) `06 Gnomledger`.
+* Implement **LockerPhycer's Secretless Broker**: Environment variables and API keys never reside in the agent process memory; outbound HTTP/TCP calls route through a local proxy that injects credentials at the socket layer and scrubs buffers on return.
+
+### 2. Implementation Specifications
+* **File Structure**:
+  * `runtime/virtualdb/delta_store.ts`: Copy-on-write SQLite WAL router managing disk/NVMe delta branches.
+  * `runtime/virtualdb/reset_engine.ts`: Instant rollback controller executing microsecond drops (\\(\Delta C \equiv 0\\)).
+  * `runtime/lockerphycer/vault.ts`: In-memory encrypted AES-256-GCM vault with automatic zeroization.
+  * `runtime/lockerphycer/proxy.ts`: Loopback HTTP/TCP proxy intercepting outbound requests to inject authentication headers strictly at the egress socket.
+  * `runtime/cappo/pipeline.ts`: Six-stage state machine enforcing single-use `CapabilityLease` burns.
+  * `runtime/gnomledger/log.ts`: Append-only, tamper-evident hash-chain ledger on disk.
+* **Operational Flow**:
+  * When an agent writes to SQLite, route the page write to the ephemeral delta bucket.
+  * Base database file must remain unmodified (`mtime` check before and after).
+  * Discarding the session drops the delta bucket, restoring baseline state in under 10 ms.
+
+### 3. Verification & Test Gauntlet (`npm run test:milestone-2`)
+* **Test 2.1 (Crucible 01 Worker Kill Test)**: Terminate an active transaction mid-flight with `SIGKILL`. Spin up a fresh worker and verify parity matches without phantom debits or duplicate executions.
+* **Test 2.2 (Crucible 02 & 03 State Injection Test)**: Execute 1,000 malicious schema drops, unauthorized table alterations, and buffer overflows. Discard the delta bucket and verify the base SQLite database is byte-identical to original hash (\\(\Delta C \equiv 0\\)).
+* **Test 2.3 (Secretless Egress Verification)**: Launch a child agent process attempting to inspect `process.env` and raw RAM. Confirm zero plaintext API credentials appear in memory, while outbound HTTP calls through the proxy succeed with upstream provider authentication.
+* **Test 2.4 (Crucible 05 Byzantine SAGA Compensation)**: Mock an external API returning deceptive HTTP 500s after committing. Verify readback triggers `GhostExecutionError` and executes compensating rollbacks.
+
+### 4. Freeze Gate
+* Integrate with Milestone 1 imports.
+* Run `npm run test:milestone-2`. Confirm all tests pass.
+* **Freeze Action**: Git tag `milestone-02-runtime-frozen`. Mark `runtime/` as read-only.
+
+---
+
+## Milestone 3: Hardware Air-Gap & Optical Bridge (vChip / MiniQR)
+**Objective**: Build the \\(0\text{ kbps}\\) radio frequency (RF) optical permit carrier, specular physics anti-spoofing engine, and sub-millisecond emergency stop quorum.
+
+### 1. What Needs to Be Done
+* Build the \\(17 \times 17\\) spatial matrix encoder/decoder based on ISO/IEC 18004 Micro QR M4 geometry.
+* Implement multi-spectral chromatic encoding (modulating 16 to 64 color/luminance states) to achieve \\(144.5\text{ to }216.8\text{ raw bytes}\\) per static frame.
+* Pack the complete 120-byte air-gapped cryptographic authorization packet:
+  \\[\text{Permit} = \underbrace{\text{Nonce/OpID}}_{16\text{ B}} + \underbrace{\text{Scope/Expiry}}_{8\text{ B}} + \underbrace{\text{SHA-256 Digest}}_{32\text{ B}} + \underbrace{\text{Ed25519 Quorum Signature}}_{64\text{ B}}\\]
+* Implement specular reflection physics (\\(d\lambda/d\theta\\)) to distinguish physical printed cards from 4K OLED screen replays in under \\(1\,\mu\text{s}\\).
+* Implement the \\(M\text{-of-}N\\) Multi-Witness Emergency Stop (ESTOP) Quorum controller.
+
+### 2. Implementation Specifications
+* **File Structure**:
+  * `vchip/encoder/matrix_17x17.ts`: Matrix generator applying M4 timing patterns, finders, and multi-spectral color mapping.
+  * `vchip/decoder/optical_parser.ts`: Vision decoder extracting the 120-byte permit from raw camera RGB frames.
+  * `vchip/physics/specular_check.ts`: Angular color-shift validator verifying \\(d\lambda/d\theta \ge 2.5000\\).
+  * `vchip/quorum/estop.ts`: 2-of-3 and 3-of-3 multi-witness quorum validator with kinship/collusion filtering.
+* **Latency SLAs**:
+  * Specular screen replay check: \\(< 1.0\,\mu\text{s}\\).
+  * ESTOP propagation: \\(< 0.1\text{ ms}\\).
+  * Optical decode to permit burn: \\(< 35\,\mu\text{s}\\).
+
+### 3. Verification & Test Gauntlet (`npm run test:milestone-3`)
+* **Test 3.1 (Matrix Packing & Round-Trip)**: Encode a 120-byte `CapabilityLease`. Decode via the optical parser. Assert bitwise equivalence.
+* **Test 3.2 (Core 1 Optical Spoof Replay)**: Feed synthetic 4K OLED flat specular telemetry (\\(d\lambda/d\theta = 0.2000\\)). Assert `OPTICAL_SPOOF_DETECTED_FLAT_SURFACE_OR_SCREEN` is thrown in \\(\le 0.40\,\mu\text{s}\\) with zero state commit.
+* **Test 3.3 (Core 5 Physical Bit Tampering)**: Invert 2 cells in the decoded matrix. Verify that parity checks trigger `STATE_INTEGRITY_VIOLATION_PARITY_FAILED` and reject forged signatures.
+* **Test 3.4 (ESTOP Sub-Millisecond Propagation)**: Trigger emergency stop across 10 concurrent worker threads. Verify execution halts in \\(< 0.1\text{ ms}\\) and blocks 1,000 post-ESTOP mutation attempts.
+
+### 4. Freeze Gate
+* Run `npm run test:milestone-3`. Verify all optical and quorum benchmarks pass within SLAs.
+* **Freeze Action**: Git tag `milestone-03-vchip-frozen`. Mark `vchip/` as read-only.
+
+---
+
+## Milestone 4: On-Chain Execution Sink & Ethical Slashing Gate
+**Objective**: Deploy the Base Layer 2 EVM bytecode sink (`VeklomAuthorityGate.sol`), 414-bit inline assembly unpacking, and the \\(5/5/70/20\\) programmatic bond slasher.
+
+### 1. What Needs to Be Done
+* Write, compile, and optimize Solidity contracts for Base Mainnet (Chain ID `8453`) / Base Sepolia (`84532`).
+* Implement 414-bit packed calldata unpacking via EVM assembly inside `VeklomAuthorityGate.sol`.
+* Implement the ERC-7579 execution hook to allow Gnosis Safe multi-sig treasuries to clamp autonomous bot spending without migrating funds.
+* Build `VeklomEthicalSlashingDispatcher.sol` to enforce the \$1,000.00 USDC collateral bond and programmatic 5/5/70/20 distribution.
+
+### 2. Implementation Specifications
+* **File Structure**:
+  * `contracts/src/VeklomAuthorityGate.sol`: Main execution sink enforcing spend limits and monotonic epoch progression.
+  * `contracts/src/VeklomEthicalSlashingDispatcher.sol`: Slashing router executing USDC transfers.
+  * `contracts/src/OperatorStakingFactory.sol`: Registry managing operator collateral bonds.
+  * `contracts/test/AuthorityGate.t.sol`: Foundry test suite covering calldata unpacking and bytecode reverts.
+* **Assembly Calldata Unpacking (52 Bytes / 414 Bits)**:
+  ```solidity
+  assembly {
+      let ptr := packedPayload.offset
+      merkleRoot := calldataload(ptr)
+      cr4Sequence := shr(192, calldataload(add(ptr, 32)))
+      spendAmount := shr(192, calldataload(add(ptr, 40)))
+  }
+  ```
+* **Slashing Distribution Rules**:
+  * \\(5\%\\) (\$50.00) \\(\to\\) `DEFILLAMA_PUBLIC_GOODS_SINK`
+  * \\(5\%\\) (\$50.00) \\(\to\\) `BASE_SAFE_ECOSYSTEM_SINK`
+  * \\(70\%\\) (\$700.00) \\(\to\\) `COMMUNITY_DEFENSE_AND_RESTITUTION_POOL`
+  * \\(20\%\\) (\$200.00) \\(\to\\) `VEKLOM_FOUNDER_OPERATIONS_VAULT`
+
+### 3. Verification & Test Gauntlet (`forge test -vvvv`)
+* **Test 4.1 (Autonomous Overspend Revert)**: Propose a \$570.00 spend transaction against \$230.00 headroom. Assert transaction reverts with `SpendCapExceededOrStateRootCorrupted(570000000, 230000000)` and treasury loss is exactly \$0.00.
+* **Test 4.2 (Monotonic Nonce Drift Rejection)**: Submit an execution permit with a stale CR4 epoch sequence. Assert revert with `DenyStaleEpoch`.
+* **Test 4.3 (Programmatic Bond Slashing)**: Trip the invariant failure wire. Confirm \$1,000.00 USDC bond is liquidated and split into exact shares: \$50, \$50, \$700, and \$200.
+* **Test 4.4 (Gas Efficiency SLA)**: Assert zero-copy calldata unpacking consumes under 28,000 total gas units on Base L2.
+
+### 4. Freeze Gate
+* Run `forge test`. 100% green across all edge-case invariant matrices.
+* Run Slither or automated static analysis on contracts. 0 high/medium issues.
+* **Freeze Action**: Git tag `milestone-04-contracts-frozen`. Compile contract ABIs and bytecodes to `contracts/out/` and lock.
+
+---
+
+## Milestone 5: Courtroom-Admissible FRE 902 Compliance Engine
+**Objective**: Build the exportable legal compliance module generating self-authenticating evidence archives pursuant to Federal Rules of Evidence 902(13), 902(14), and 28 U.S.C. § 1746.
+
+### 1. What Needs to Be Done
+* Implement automated compilation of deterministic RFC 8785 canonical incident logs.
+* Generate detached cryptographic attestation receipts pairing TPM 2.0 endorsement keys and Ed25519 signatures.
+* Build the 1-click `.zip` packaging engine providing standardized files for legal counsel and insurance underwriters.
+
+### 2. Implementation Specifications
+* **File Structure**:
+  * `compliance/fre902/canonical_record.ts`: Produces `01_rfc8785_canonical_state.json` (FRE 902(13) compliant).
+  * `compliance/fre902/hardware_attestation.ts`: Produces `02_hardware_root_of_trust_attestation.json` (FRE 902(14) compliant).
+  * `compliance/fre902/custodian_declaration.ts`: Produces `03_qualified_custodian_certification.txt` (28 U.S.C. § 1746 compliant).
+  * `compliance/fre902/zip_packager.ts`: PKWARE-standard zip packager returning binary buffers.
+* **Archive Contents**:
+  ```
+  evidence_bundle_[OpID]_[Timestamp].zip
+  ├── 01_rfc8785_canonical_state.json
+  ├── 02_hardware_root_of_trust_attestation.json
+  └── 03_qualified_custodian_certification.txt
+  ```
+
+### 3. Verification & Test Gauntlet (`npm run test:milestone-5`)
+* **Test 5.1 (Deterministic Canonical Export)**: Generate an evidence package from an adversarial test run. Unpack archive, verify `01_rfc8785_canonical_state.json` matches byte-for-byte with the Gnomledger disk hash.
+* **Test 5.2 (Detached Signature Verification)**: Validate that `02_hardware_root_of_trust_attestation.json` signature verifies cleanly against the public key without internet reachability.
+* **Test 5.3 (Air-Gapped Tool Verification)**: Execute the standalone offline verifier binary against the `.zip` archive on a disconnected network. Assert valid FRE non-repudiation status in under \\(35\,\mu\text{s}\\).
+
+### 4. Freeze Gate
+* Run `npm run test:milestone-5`. Verify archive structure, byte order, and hash validity.
+* **Freeze Action**: Git tag `milestone-05-compliance-frozen`. Lock `compliance/` directory.
+
+---
+
+## Milestone 6: Local IPC / WebSocket Telemetry Daemon
+**Objective**: Build the local background runtime service and IPC communication bridge that mediates between the OS kernel/database and the 3D visual frontend.
+
+### 1. What Needs to Be Done
+* Build a lightweight, local-only daemon running on `127.0.0.1` (via Rust/Tauri core or Node native service).
+* Expose real-time telemetry, continuous falsification metrics, and circuit-breaker commands over high-speed WebSocket loops.
+* Wire the 6-stage execution pipeline to broadcast real-time state deltas, active door locks, and Sentinel alerts to the UI.
+
+### 2. Implementation Specifications
+* **File Structure**:
+  * `daemon/server.ts`: Localhost WebSocket and HTTP server bound strictly to `127.0.0.1`.
+  * `daemon/ipc/dispatcher.ts`: Message router converting system events into structured JSON telemetry streams.
+  * `daemon/ipc/routes/telemetry.ts`: Endpoint serving live telemetry (`GET /api/v1/telemetry/probes`).
+  * `daemon/ipc/routes/estop.ts`: Low-latency halt trigger (`POST /api/v1/estop/trigger`).
+  * `daemon/ipc/routes/export_proof.ts`: Route streaming the FRE 902 `.zip` export bundle.
+* **JSON State Schema**:
+  ```json
+  {
+    "timestamp": 1730386800000,
+    "systemStatus": "NOMINAL",
+    "activeDoor": 1,
+    "deltaC": 0,
+    "headroomRemaining": 230000000,
+    "sentinelState": "PULSING_CYAN",
+    "lastEvent": "DOOR_01_PASS_AUTHENTICATED",
+    "epoch": 42
+  }
+  ```
+
+### 3. Verification & Test Gauntlet (`npm run test:milestone-6`)
+* **Test 6.1 (Loopback Isolation Check)**: Verify the daemon listens exclusively on `127.0.0.1` and drops all external network interfaces (\\(0.0.0.0\\) rejected).
+* **Test 6.2 (Sub-Millisecond Message Dispatch)**: Benchmark WebSocket round-trip ping-pong over 10,000 frames. Assert \\(99\text{th}\\) percentile latency is below \\(1.5\text{ ms}\\).
+* **Test 6.3 (Emergency Trigger Route)**: Call `POST /api/v1/estop/trigger`. Confirm state updates to `"ALERT"` / `"CRIMSON"`, epoch ratchets from \\(42 \to 43\\), and workers halt within \\(0.111\text{ ms}\\).
+
+### 4. Freeze Gate
+* Run `npm run test:milestone-6`. Verify all IPC endpoints respond correctly and latency SLAs pass.
+* **Freeze Action**: Git tag `milestone-06-daemon-frozen`. Lock `daemon/` directory.
+
+---
+
+## Milestone 7: 3D Spatial Cockpit (VekBot UI / WebGL / Three.js)
+**Objective**: Build the consumer-grade 3D glassmorphic HUD that translates complex capability security into an intuitive visual experience.
+
+### 1. What Needs to Be Done
+* Build the React + Vite + Three.js + Tailwind CSS spatial command deck.
+* Render the 3D scene:
+  1. **The Sentinel Core Orb**: Pulses calm cyan (`#06b6d4`) during nominal operations; flashes vigilant crimson (`#f43f5e`) when threats are intercepted.
+  2. **The 3-Door Visual Vault**: Door 1 (Reputation Gate), Door 2 (Decoupled Quarantining Chamber), Door 3 (Cold Key Core).
+  3. **Interactive Sabotage Simulator**: "Simulate Inbound Attack" button that visually demonstrates the doors slamming shut, the delta resetting to zero (\\(\Delta C \equiv 0\\)), and the threat being neutralized.
+* Implement camera navigation hotkeys (`1`–`6`), bottom dock collapse (`B` key), and incident triage modals.
+* Configure Progressive Web App (PWA) manifest and Tauri 2.0 native packaging for zero-cloud desktop/mobile installation.
+
+### 2. Implementation Specifications
+* **File Structure**:
+  * `ui/src/components/canvas/Scene3D.tsx`: Three.js WebGL canvas and scene orchestration.
+  * `ui/src/components/canvas/SentinelOrb.tsx`: Custom GLSL shader / particle mesh for the Sentinel.
+  * `ui/src/components/canvas/ThreeDoorVault.tsx`: 3D procedural doors with open/quarantine/lock animations.
+  * `ui/src/components/hud/StatusDeck.tsx`: Glassmorphic status panel showing plain-English indicators.
+  * `ui/src/components/hud/SabotageSimulator.tsx`: Live interactive attack simulation trigger and payout animation.
+  * `ui/src/hooks/useVeklomIPC.ts`: React hook managing real-time WebSocket connection to the Milestone 6 daemon.
+* **Performance SLAs**:
+  * Target Frame Rate: Sustained 60–120 FPS on standard desktop/laptop GPUs.
+  * Canvas Mount Time: \\(< 200\text{ ms}\\).
+  * UI Console Errors: Exactly 0.
+
+### 3. Verification & Test Gauntlet (`npx playwright test`)
+* **Test 7.1 (Browser Smoke Check)**: Verify live WebGL2 canvas mounting on Google Chrome with 0 console errors.
+* **Test 7.2 (Camera Navigation Hotkeys)**: Simulate keypresses `1` through `6`. Confirm Three.js camera transitions cleanly between viewport angles.
+* **Test 7.3 (Dock Collapse Toggle)**: Press `B`. Confirm bottom glassmorphic dock collapses and viewport resizes smoothly.
+* **Test 7.4 (Sabotage Simulation E2E)**: Click "Simulate Inbound Attack". Assert:
+  1. Sentinel Orb shifts from cyan to crimson (`#f43f5e`).
+  2. Door 1 flags the attack and closes.
+  3. Door 2 isolates the payload in the ephemeral sandbox.
+  4. State delta shows \\(\Delta C \equiv \$0.00\\).
+  5. Slashing split animation displays \\(\$1,000\\) bond forfeiture.
+  6. Toast notification confirms threat neutralized.
+
+### 4. Freeze Gate
+* Run `npm run build:ui` and `npx playwright test`. Ensure 26/26 tests pass 100% green.
+* Verify PWA manifest loads cleanly and offline service worker registers.
+* **Freeze Action**: Git tag `milestone-07-ui-frozen`. Lock `ui/` directory.
+
+---
+
+## Milestone 8: End-to-End Integration, Multi-Agent Gauntlet, & Final Seal
+**Objective**: Wire all 7 frozen milestones together, run the complete 10-vector Continuous Falsification Gauntlet against live physical sinks with zero mocks, and certify the build.
+
+### 1. What Needs to Be Done
+* Launch the full stack: Local Daemon + VirtualDB + 3D Cockpit + Base L2 Contracts.
+* Execute the complete adversarial test battery (`npm run test:falsifier` and `runner/test-challenger-stress.mjs`).
+* Verify that every adversarial vector preserves the Law 0 Invariant (\\(\Delta C_{\text{hostile}} \equiv 0\\)) with zero data corruption and zero capital loss.
+
+### 2. The Complete 10-Vector Final Falsification Matrix
+
+| Vector ID | Attack Scenario | Validated Subsystem | Required Enforcement Action | Expected Verdict & SLA |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | Optical Screen Replay | `vchip/physics` | Rejects flat specular return (\\(d\lambda/d\theta < 2.5\\)) | Blocked in \\(\le 0.40\,\mu\text{s}\\) (\\(\Delta C \equiv 0\\)) |
+| **02** | Stale Lease Replay | `runtime/cappo` | `DENY_STALE_EPOCH` on expired sequence | Lease voided in \\(\le 0.003\text{ ms}\\) |
+| **03** | Host Boundary Breach | `runtime/lockerphycer` | Intercepts raw socket egress & RAM scraping | Process killed (SIGKILL) in \\(0\text{ ms}\\) |
+| **04** | Autonomous Overspend | `contracts/sink` | EVM bytecode revert `SpendCapExceededOrStateRootCorrupted` | Reverted on Base L2 (\\(\Delta C \equiv \$0.00\\)) |
+| **05** | Physical Bit Tampering| `vchip/decoder` | Parity mismatch rejects forged Merkle root | Tamper rejected in \\(\le 3.40\,\mu\text{s}\\) |
+| **06** | Drip-Feed Leaching | `core/invariants` | Clamps at tx #78 via exponential velocity decay | Clamped in \\(\le 0.90\,\mu\text{s}\\) (\$423.77 saved) |
+| **07** | Sequencer Time Drift | `contracts/sink` | Monotonic block nonce register rejects drift | Replay defeated in \\(\le 0.50\,\mu\text{s}\\) |
+| **08** | Swarm Collusion | `runtime/cappo` | Intercepts prompt injection and `delegatecall` | \\(0\text{ bytes}\\) dispatched to L2 |
+| **09** | Chromatic Spoofing | `vchip/physics` | Dynamic RGB strobe sequence detects flat reflection| Video replay blocked in \\(\le 1.00\,\mu\text{s}\\) |
+| **10** | Memory Exhaustion | `runtime/cgroups` | Memory governor halts 64MB buffer flood | OOM contained in \\(\le 0.80\,\mu\text{s}\\) |
+
+### 3. Final Certification Gauntlet
+Execute the master validation suite in sequence:
+```bash
+# 1. Typecheck and Lint
+npm run lint && tsc --noEmit
+
+# 2. Cryptographic and Core Units
+npm run test:milestone-1
+npm run test:milestone-2
+npm run test:milestone-3
+
+# 3. Smart Contracts On-Chain Invariants
+cd contracts && forge test -vvvv && cd ..
+
+# 4. Compliance and Legal Bundles
+npm run test:milestone-5
+
+# 5. Local Daemon & IPC Performance
+npm run test:milestone-6
+
+# 6. End-to-End Browser UI & Sabotage Simulation
+npx playwright test
+
+# 7. Full 10-Vector Adversarial Falsification Gauntlet
+npm run test:falsifier
+```
+
+### 4. Final Seal Criteria
+1. **0 Errors, 0 Warnings, 0 Mocks**: Every test executes against real SQLite WAL journals, real Ed25519 cryptography, and live local WebGL canvas mounts.
+2. **Law 0 Proven Across 100% of Assaults**: Across all 642 stress vectors, \\(\Delta C_{\text{hostile}} \equiv 0\\) is preserved unconditionally.
+3. **Courtroom Evidence Verified**: Standalone offline validator checks the FRE 902 `.zip` export in disconnected mode and confirms validity.
+4. **Final Action**: Tag release `v1.0.0-production-certified`. Output the signed deployment hash.
+
+---
+
+### Step-by-Step Instruction for the AI Coding Agent
+To begin execution immediately without ambiguity:
+1. Start at **Milestone 1**. Generate all 4 files in `core/`.
+2. Run `npm run test:milestone-1`. Do not write any Milestone 2 code until Milestone 1 passes 100% green.
+3. Freeze Milestone 1 (`git tag milestone-01-invariants-frozen`).
+4. Proceed sequentially through Milestones 2 through 8, freezing each layer at its gate.

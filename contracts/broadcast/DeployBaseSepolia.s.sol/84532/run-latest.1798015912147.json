@@ -1,0 +1,36 @@
+{
+  "chainId": 84532,
+  "network": "base-sepolia",
+  "rpc": "https://sepolia.base.org",
+  "timestamp": "2026-12-23T08:39:50.450Z",
+  "deployer": "0xa0E8f32470b41a464710D131298415fb2af22fB3",
+  "owner": "0xa0E8f32470b41a464710D131298415fb2af22fB3",
+  "usdc": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "initialHeadroomUsdc": "230000000",
+  "contracts": {
+    "VeklomSafetyRegistry": {
+      "address": "0xaf5f6fc688c1c3d7DD39bC2f73c43a1eE15603C5",
+      "tx": "0x7ba813f064f4bf77faee0d6ded481fdad380c8116090e186eb5312dec94e724d"
+    },
+    "VeklomEthicalSlashingDispatcher": {
+      "address": "0xF0B98C9a18081235C8D70C4aBAc9D980C22F3DFC",
+      "tx": "0x5a60dcc651101bacbff7f360342e0f9a846cd876fb7f0f3b880c90263945d781"
+    },
+    "VeklomAuthorityGate": {
+      "address": "0x276b4e3E00a0F6bF4A1a0aB2F97eaf15e6255061",
+      "tx": "0x48a39d3303ee68aa92b31734e55f6f0b81a126af24ae24d159f114a2223a8871"
+    },
+    "OperatorStakingFactory": {
+      "address": "0x11923C9B317CCEc2534d3f626C75eFa00906e8C3",
+      "tx": "0x73bd0a7efb66dfdefd0e8226c3cc66b7a531f32a0af6524d3dbbe85d465f530c"
+    }
+  },
+  "wiringTxs": {
+    "setAuthorizedGate": "0x9dcff108972e3264d30d77c950eb5ec785b5360625aa01ecc195ee5b062f313b",
+    "setAuthorityGate": "0xf3d26d78e9770e5822ccf743c26b3e602551003d1010dcd70861f4d70eb91d22",
+    "setStakingFactory": "0x9ff89a8a07faff8b759a0a1fc52ce2b20298c8a89a8157a4e0f4115b1273f2a0",
+    "setStakingFactoryOnGate": "0x94b86c3d5ed11c177d24969896c74057a1dc952cf362355d9c8c4fc5e01be7cb"
+  },
+  "balanceBeforeEth": "0.000175905373165047",
+  "balanceAfterEth": "0.000151810743777558"
+}

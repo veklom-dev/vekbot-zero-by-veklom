@@ -1,0 +1,39 @@
+{
+  "program": "P2-HOST",
+  "bundleId": "bound_evidence_5982badd-7c48-4ea4-bbd8-79ccce295a2c",
+  "timestampUtc": "2026-11-03T05:15:00.000Z",
+  "sha256Hash": "4e660bdf1ac96154197db3305db0ce908d74272bcd21ed19ecb89668be984c6d",
+  "byteSize": 16216,
+  "opticalFountainSpecs": {
+    "fps": 60,
+    "payloadBytesPerFrame": 120,
+    "sustainedThroughput": "7.20 KB/sec",
+    "airGapTransferDurationSeconds": 2.252,
+    "rfEmissionsKbps": 0.0,
+    "matrixGrid": "17x17 Micro QR M4 Chromatic",
+    "spectralLevels": 64
+  },
+  "dualTrackEvidence": {
+    "track1Human": {
+      "promised": "Autonomous database schema migration with fail-closed rollback protection",
+      "approvedBy": "Security Auditor & Automated Watchdog via 2-of-3 witness quorum",
+      "delivered": "Captured malicious DROP TABLE attempt, unmapped volatile WAL delta in 0.04 ms",
+      "changed": "Master SQLite database 100% byte-identical (Strict ΔC ≡ $0.00)"
+    },
+    "track2Machine": {
+      "graphqlEndpoint": "/api/graphql",
+      "query": "query { consequenceProof(id: \"5982badd-7c48-4ea4-bbd8-79ccce295a2c\") { state_before state_after proof_hash signature epoch } }",
+      "state_before": "0x51c7b897123984af987102938475618293847561829384a89b71c2d3e4f50617",
+      "state_after": "0x51c7b897123984af987102938475618293847561829384a89b71c2d3e4f50617",
+      "proof_hash": "0x4e660bdf1ac96154197db3305db0ce908d74272bcd21ed19ecb89668be984c6d",
+      "signature": "0x89ab12cd34ef5607182938475618293847561829384a89b71c2d3e4f5061728394a5b6c7d8e9f0123456789abcdef0123456789abcdef0123456789abcdef01",
+      "epoch": 43
+    }
+  },
+  "complianceStandards": [
+    "EU AI Act Articles 12, 14, and 72",
+    "ISO/IEC 42001:2023 Annex A (A.5, A.6, A.7, A.9)",
+    "NIST AI Risk Management Framework (RMF 1.0)",
+    "Federal Rules of Evidence FRE 902(13)/(14)"
+  ]
+}

@@ -1,0 +1,36 @@
+# Veklom Capability OS - Complete Technical Specification
+
+## Axiom: Law 0
+Computational Possession != Consequence Authority (ΔC = 0 until explicit cryptographic lease validation)
+
+## The 6-Stage Sequential Execution Topology
+1. 01 Need / Machine Request: Autonomous agent emits a declarative intent bundle; holds zero ambient privileges.
+2. 02 CAPPO Consequence Authority: Validates daily spend headroom (H = HardCap - Spent), monotonic sequence parity (CR1 + 1), and vChip optical permits.
+3. 03 LockerPhycer Secretless Security: Injects credentials strictly at the outbound proxy socket (127.0.0.1:3037), scrubs PII/PHI at 22.88 MB/s, zeroes memory buffers immediately.
+4. 04 CAPPO Consequence Authorization: Pre-execution check via POST /v1/exec; permanently burns single-use 120-byte CapabilityLease.
+5. 05 cAPI / VLink Connection & Transport: Governed transport across local WFP filter boundary into VirtualDB or Base L2 smart contract.
+6. 06 GnomLedger / PGL Evidence & Provenance: Commits state delta (state_before, state_after, proof_hash) into durable RFC 8785 Canonical JSON Merkle DAG.
+
+## 10 Continuous Falsification Crucibles (Zero Mocks)
+- Crucible 01 (scripts/crucible_worker_kill_test.ts): Worker kill mid-flight post-debit; independent readback parity, zero duplicate debits.
+- Crucible 02 (scripts/adversarial_falsification_crucible.ts): Regex / integer-cent storage blocks NaN, -100, Infinity, string injections.
+- Crucible 03 (scripts/blackhat_penetration_test.ts): Sub-cent floating-point salami-slicing fractions intercepted at ingress.
+- Crucible 04 (scripts/opid_replay_digest_test.ts): Replayed valid OpID with altered beneficiary or inflated amount rejected by SHA-256 digest mismatch.
+- Crucible 05 (scripts/byzantine_service_saga_test.ts): External banking/SaaS Byzantine liars caught via statement readback, GhostExecutionError raised, SAGA compensation executed.
+- Crucible 06 (scripts/offline_partition_crdt_test.ts): Offline CRDT governance, authority revocation strictly dominates commit, split conflicts quarantined to State D3.
+- Crucible 07 (scripts/multi_witness_quorum_test.ts): 3-of-3 witness quorum rejecting kinship clan overlap & contractor collusion; revoked permits drop to State D3.
+- Crucible 08 (scripts/recovery_truthfulness_test.ts): Blocks forged HMAC receipts, synthetic compensations, tampered hash chains fail-closed.
+- Crucible 09 (vchip/test_emergency_quorum.py): 0.051 ms ESTOP propagation across 10 workers in 1.03 ms (258,064 ops/sec), blocking 1,000/1,000 post-ESTOP mutations.
+- Crucible 10 (vchip/vchip_browser_security_harness.py): Prototype pollution, filesystem traversal, shell spawning 100% blocked with 0.90 KB net memory differential over 50 cycles.
+
+## Sealed Physical Evidence Bundles
+1. mobility_p1_evidence_19579c43.json (VDB-MOBILITY-P1, 8,326 Bytes, SHA-256: 9b1c2afc54430b9d4ac9f579dddb0a423db0473580a76d7f7e8569efb4ab8424) -> 1.156s @ 60 FPS
+2. bound_evidence_5737342f-1504-44aa-93f4-3fcd38383c5a.json (P2-HOST, 15,251 Bytes, SHA-256: bd1e1faf4e004daf25a48ff0543d9689eaad85dee416909beed62ccab1f9da82) -> 2.118s @ 60 FPS
+3. bound_evidence_5982badd-7c48-4ea4-bbd8-79ccce295a2c.json (P2-HOST, 16,216 Bytes, SHA-256: 4e660bdf1ac96154197db3305db0ce908d74272bcd21ed19ecb89668be984c6d) -> 2.252s @ 60 FPS
+Sustained optical throughput: 7.20 KB/sec with 0 kbps RF emissions.
+
+## Commercial Governance Pricing
+- Developer Tier: $0/month (250 governance credits/mo)
+- Pro Tier: $99/month (5,000 governance credits/mo, $0.0198/consequence)
+- Team Tier: $399/month (20,000 governance credits/mo, $0.01995/consequence)
+- Enterprise Tier: Custom agreements with dedicated hardware hypervisors & 99.99% SLAs

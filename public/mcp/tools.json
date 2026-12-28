@@ -1,0 +1,108 @@
+{
+  "tools": [
+    {
+      "name": "veklom_evaluate_consequence",
+      "description": "Evaluates a proposed state mutation or external API call against Law 0 bounds, spending headroom, and policy constraints before execution (Stage 02/04).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "description": "Target resource URI (e.g. 'sqlite://base_snapshot.sqlite', 'https://api.stripe.com/v1/transfers')"
+          },
+          "proposedDelta": {
+            "type": "string",
+            "description": "Human-readable description of proposed mutation"
+          },
+          "estimatedFinancialDeltaMicroCents": {
+            "type": "integer",
+            "description": "Estimated financial delta in micro-cents ($0.01 = 10,000 micro-cents)"
+          }
+        },
+        "required": ["resource", "proposedDelta"]
+      }
+    },
+    {
+      "name": "veklom_acquire_capability_lease",
+      "description": "Requests a single-use 120-byte cryptographic CapabilityLease permit (Nonce + Scope + SHA-256 Digest + Ed25519 signature) to execute an authorized mutation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "intentId": {
+            "type": "string",
+            "description": "Unique intent bundle identifier from Stage 01"
+          },
+          "ttlSeconds": {
+            "type": "integer",
+            "default": 300,
+            "description": "Time-to-live for single-use lease in seconds"
+          }
+        },
+        "required": ["intentId"]
+      }
+    },
+    {
+      "name": "veklom_virtualdb_branch",
+      "description": "Creates an isolated Three-Bucket Copy-on-Write (CoW) session delta layer on top of master database snapshots with zero live disk mutation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionUuid": {
+            "type": "string",
+            "description": "Client session UUID for WAL isolation"
+          }
+        },
+        "required": ["sessionUuid"]
+      }
+    },
+    {
+      "name": "veklom_virtualdb_rollback",
+      "description": "Instantly unmaps the volatile session delta bucket and tombstone bitmap in <= 0.04 ms, restoring baseline database state with Strict ΔC = 0.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionUuid": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": ["sessionUuid"]
+      }
+    },
+    {
+      "name": "veklom_vchip_emergency_stop",
+      "description": "Triggers the 16-byte SharedArrayBuffer hardware atomic barrier and 2-of-3 witness quorum to halt all concurrent workers in <= 0.051 ms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "witnessRole": {
+            "type": "string",
+            "enum": ["SECURITY_AUDITOR", "PHYSICAL_OPERATOR", "AUTOMATED_WATCHDOG"]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": ["witnessRole", "reason"]
+      }
+    },
+    {
+      "name": "veklom_gnomledger_commit",
+      "description": "Commits verified execution receipt into durable RFC 8785 Canonical JSON Merkle DAG with Ed25519 signature and TPM 2.0 PCR-17 measurements.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "leaseBurnReceiptHex": {
+            "type": "string"
+          },
+          "executionDigest": {
+            "type": "string"
+          }
+        },
+        "required": ["leaseBurnReceiptHex", "executionDigest"]
+      }
+    }
+  ]
+}

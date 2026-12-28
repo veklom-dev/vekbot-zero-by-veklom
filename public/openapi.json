@@ -1,0 +1,67 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Veklom Zero-Trust Local Consequence Fabric API",
+    "version": "1.0.0",
+    "description": "Local-first capability-based reference monitor governing autonomous agent execution under Law 0: Computational Possession != Consequence Authority."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3037",
+      "description": "Local Governed Ingress & Secretless Proxy"
+    },
+    {
+      "url": "http://127.0.0.1:4174",
+      "description": "MCP Context Compactor & GraphQL Ingestion"
+    },
+    {
+      "url": "https://api.veklom.com",
+      "description": "Capability OS Proof & Verification Atlas"
+    }
+  ],
+  "paths": {
+    "/proof/crucibles": {
+      "get": {
+        "summary": "Retrieve real-time verification status of all 10 Continuous Falsification Crucibles",
+        "responses": {
+          "200": {
+            "description": "Crucible pass matrix and silicon latency benchmarks"
+          }
+        }
+      }
+    },
+    "/cappo/lease/acquire": {
+      "post": {
+        "summary": "Request a 120-byte cryptographically scoped CapabilityLease",
+        "responses": {
+          "200": {
+            "description": "CapabilityLease granted"
+          },
+          "403": {
+            "description": "Denied fail-closed under Law 0"
+          }
+        }
+      }
+    },
+    "/vdb/rollback": {
+      "post": {
+        "summary": "Discard session delta layer in 0.04 ms",
+        "responses": {
+          "200": {
+            "description": "Delta unmapped, base disk 100% byte-identical"
+          }
+        }
+      }
+    },
+    "/vchip/estop": {
+      "post": {
+        "summary": "Trigger 0.051 ms emergency stop across worker quorum",
+        "responses": {
+          "200": {
+            "description": "Workers halted fail-closed"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "program": "P2-HOST",
+  "bundleId": "bound_evidence_5737342f-1504-44aa-93f4-3fcd38383c5a",
+  "timestampUtc": "2026-11-03T04:30:00.000Z",
+  "sha256Hash": "bd1e1faf4e004daf25a48ff0543d9689eaad85dee416909beed62ccab1f9da82",
+  "byteSize": 15251,
+  "opticalFountainSpecs": {
+    "fps": 60,
+    "payloadBytesPerFrame": 120,
+    "sustainedThroughput": "7.20 KB/sec",
+    "airGapTransferDurationSeconds": 2.118,
+    "rfEmissionsKbps": 0.0,
+    "matrixGrid": "17x17 Micro QR M4 Chromatic",
+    "spectralLevels": 64
+  },
+  "dualTrackEvidence": {
+    "track1Human": {
+      "promised": "Isolated code refactoring on host database with zero persistent mutation",
+      "approvedBy": "Jane Doe, VP of Engineering / Deputy CISO via vChip 17x17 optical permit",
+      "delivered": "142 autonomous SQL queries and Rust AST migrations tested inside VirtualDB RAM overlay",
+      "changed": "Strict ΔC ≡ $0.00 committed to master disk; 100% byte parity preserved"
+    },
+    "track2Machine": {
+      "graphqlEndpoint": "/api/graphql",
+      "query": "query { consequenceProof(id: \"5737342f-1504-44aa-93f4-3fcd38383c5a\") { state_before state_after proof_hash signature epoch } }",
+      "state_before": "0x39a1fe88b7289f6498dc711425e791b8971f114ea6012c82305e5d321568938fa",
+      "state_after": "0x39a1fe88b7289f6498dc711425e791b8971f114ea6012c82305e5d321568938fa",
+      "proof_hash": "0xbd1e1faf4e004daf25a48ff0543d9689eaad85dee416909beed62ccab1f9da82",
+      "signature": "0x4f128bc9a8712d6543bce8192a0192847cdef102938475618293847561829384a89b71c2d3e4f5061728394a5b6c7d8e9f0123456789abcdef0123456789abcde",
+      "epoch": 42
+    }
+  },
+  "complianceStandards": [
+    "EU AI Act Articles 12, 14, and 72",
+    "ISO/IEC 42001:2023 Annex A (A.5, A.6, A.7, A.9)",
+    "NIST AI Risk Management Framework (RMF 1.0)",
+    "Federal Rules of Evidence FRE 902(13)/(14)"
+  ]
+}

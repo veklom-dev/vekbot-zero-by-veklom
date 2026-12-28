@@ -1,0 +1,29 @@
+{
+  "transactions": [
+    {
+      "rpc": "https://sepolia.base.org"
+    },
+    {
+      "rpc": "https://sepolia.base.org"
+    },
+    {
+      "rpc": "https://sepolia.base.org"
+    },
+    {
+      "rpc": "https://sepolia.base.org"
+    },
+    {
+      "rpc": "https://sepolia.base.org"
+    },
+    {
+      "rpc": "https://sepolia.base.org"
+    },
+    {
+      "rpc": "https://sepolia.base.org"
+    },
+    {
+      "rpc": "https://sepolia.base.org"
+    }
+  ],
+  "recovery_generation": "0x2ea07d07964f51009cddcb80bb7fd5abf4f0ca0c695880448ffdb907b8f9dd9a"
+}

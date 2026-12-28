@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.aistudio/
+*.sqlite*
+*.sqlite-wal
+*.sqlite-shm
+.test_*
+audit_report_*.json

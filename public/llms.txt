@@ -1,0 +1,18 @@
+# Veklom Capability OS
+
+> Zero-Trust Local Consequence Operating Fabric for Autonomous Agents
+> Law 0: Computational Possession != Consequence Authority (ΔC = 0 until explicit cryptographic lease validation)
+
+## Core Capabilities
+- VirtualDB: Local Three-Bucket Copy-on-Write SQLite WAL delta store (0.04 ms rollback, Strict ΔC = 0)
+- LockerPhycer: Secretless egress proxy on loopback 127.0.0.1:3037 with streaming DLP and microVM isolation
+- vChip: 17x17 Micro QR M4 optical air-gap bridge (0 kbps RF, 120B CapabilityLease, 60 FPS stream at 7.20 KB/s)
+- Endpoint Bouncer: cAPI/VLink stateful packet inspection and Protected Process Light (PPL) WFP enforcement
+- GnomLedger: Dual-Track Evidence Protocol (/api/graphql), RFC 8785 Canonical JSON Merkle DAG, FRE 902
+
+## Interfaces
+- OpenAPI 3.1: /openapi.json
+- MCP Server Manifest: /mcp/manifest.json
+- MCP Tools Registry: /mcp/tools.json
+- Proof & Verification Atlas: https://api.veklom.com/proof
+- Machine Truth Surface: https://veklom.com/machine

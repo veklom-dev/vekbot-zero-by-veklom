@@ -1,0 +1,44 @@
+{
+  "name": "veklom-consequence-runtime",
+  "version": "1.0.0",
+  "description": "Zero-Trust Local Consequence Operating Fabric & Law 0 Reference Monitor for Autonomous Agents",
+  "protocolVersion": "2024-11-05",
+  "serverInfo": {
+    "name": "veklom-mcp-server",
+    "version": "1.0.0"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    },
+    "logging": {}
+  },
+  "endpoints": {
+    "tools": "/mcp/tools.json",
+    "openapi": "/openapi.json",
+    "proof": "https://api.veklom.com/proof",
+    "machine": "https://veklom.com/machine"
+  },
+  "runtime": {
+    "engine": "Capability OS ARM/AMD64 Microservice",
+    "loopbackPorts": {
+      "cappoIngress": 3037,
+      "contextCompactor": 4174,
+      "ollamaGateway": 11434,
+      "workspaceUi": 3001
+    },
+    "invariants": {
+      "law0": "Strict ΔC ≡ $0.00 on unpermitted mutations",
+      "rollbackSlaUs": 40.0,
+      "estopSlaUs": 51.0,
+      "tAnsTokenBytes": 58
+    }
+  }
+}

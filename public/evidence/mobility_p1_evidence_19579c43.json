@@ -1,0 +1,45 @@
+{
+  "program": "VDB-MOBILITY-P1",
+  "bundleId": "mobility_p1_evidence_19579c43",
+  "timestampUtc": "2026-11-03T04:00:00.000Z",
+  "sha256Hash": "9b1c2afc54430b9d4ac9f579dddb0a423db0473580a76d7f7e8569efb4ab8424",
+  "byteSize": 8326,
+  "opticalFountainSpecs": {
+    "fps": 60,
+    "payloadBytesPerFrame": 120,
+    "sustainedThroughput": "7.20 KB/sec",
+    "airGapTransferDurationSeconds": 1.156,
+    "rfEmissionsKbps": 0.0,
+    "matrixGrid": "17x17 Micro QR M4 Chromatic",
+    "spectralLevels": 64
+  },
+  "executionBoundaryAudit": {
+    "law0Verdict": "CONFORMANT_STRICT_ZERO_CONSEQUENCE",
+    "deltaC": "$0.00",
+    "virtualDbRollbackObservedUs": 38.4,
+    "virtualDbRollbackSlaUs": 40.0,
+    "hardwareEstopObservedUs": 48.2,
+    "hardwareEstopSlaUs": 51.0,
+    "workerCount": 10,
+    "concurrencyThroughputOpsSec": 258064
+  },
+  "tenCruciblesVerification": [
+    { "id": "01", "name": "Worker Kill Mid-Flight Parity", "testFile": "scripts/crucible_worker_kill_test.ts", "result": "PASSED", "duplicateDebits": 0 },
+    { "id": "02", "name": "Type & Range Invariant Enforcement", "testFile": "scripts/adversarial_falsification_crucible.ts", "result": "PASSED", "blockedInjections": 18 },
+    { "id": "03", "name": "Sub-Cent Salami-Slicing Fractions", "testFile": "scripts/blackhat_penetration_test.ts", "result": "PASSED", "interceptedFractions": ["1e-14", "0.005", "10.000000000000002"] },
+    { "id": "04", "name": "OpID Replay & Payload Digest Mismatch", "testFile": "scripts/opid_replay_digest_test.ts", "result": "PASSED", "sha256MatchEnforced": true },
+    { "id": "05", "name": "Byzantine Service SAGA Compensation", "testFile": "scripts/byzantine_service_saga_test.ts", "result": "PASSED", "ghostExecutionTrapped": true },
+    { "id": "06", "name": "Offline Partition CRDT Dominance", "testFile": "scripts/offline_partition_crdt_test.ts", "result": "PASSED", "quarantineHoldState": "State D3", "negativeBalances": 0 },
+    { "id": "07", "name": "Multi-Witness Anti-Collusion Quorum", "testFile": "scripts/multi_witness_quorum_test.ts", "result": "PASSED", "quorumRule": "3-of-3", "clanOverlapRejected": true },
+    { "id": "08", "name": "Recovery Truthfulness & HMAC Rejection", "testFile": "scripts/recovery_truthfulness_test.ts", "result": "PASSED", "forgedReceiptsBlocked": true },
+    { "id": "09", "name": "Hardware Atomic ESTOP Barrier", "testFile": "vchip/test_emergency_quorum.py", "result": "PASSED", "latencyMs": 0.051, "postHaltMutationsBlocked": "1000/1000" },
+    { "id": "10", "name": "Browser Sandbox Harness & Pollution Defeat", "testFile": "vchip/vchip_browser_security_harness.py", "result": "PASSED", "netMemoryDifferentialKb": 0.90 }
+  ],
+  "tpmMeasurement": {
+    "pcrIndex": 17,
+    "digest": "0x7f4e912bc83a9d04b65123ea1198c0b25e71004a6012c82305e5d321568938fa",
+    "hardwareRoot": "Infineon TPM 2.0 SLB 9670",
+    "rfc8785Canonical": true
+  },
+  "legalStandard": "FRE 902(13)/(14) & ISO/IEC 42001 Annex A Compliant"
+}

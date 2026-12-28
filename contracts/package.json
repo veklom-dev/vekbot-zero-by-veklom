@@ -1,0 +1,12 @@
+{
+  "name": "veklom-contracts-deployer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy:sepolia": "node deploy-base-sepolia.mjs",
+    "deploy:dry-run": "node deploy-base-sepolia.mjs --dry-run"
+  },
+  "dependencies": {
+    "ethers": "^6.13.5"
+  }
+}
