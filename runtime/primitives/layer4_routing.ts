@@ -430,7 +430,7 @@ export class BinaryCspHubBound {
     const varSet = new Set(variables);
     const pruned = new Map<string, T[]>();
     for (const v of variables) {
-      const dom = domains instanceof Map ? domains.get(v) : domains[v];
+      const dom = domains instanceof Map ? domains.get(v) : (domains as Record<string, readonly T[]>)[v];
       pruned.set(v, dom ? [...dom] : []);
     }
 

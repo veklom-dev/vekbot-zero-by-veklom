@@ -1,318 +1,239 @@
 # ============================================================
 # VEKLOM CORPORATE REPOSITORY MANIFEST
-# Standard: VGS-004
-# Schema Version: 1.0.0-draft
-#
-# IMPORTANT:
-#   This manifest is descriptive, not an authorization token.
-#   It must never contain credentials or confidential IP.
+# Standard: VGS-004 Corporate Release Gate v1.0
+# Descriptive metadata only; approved_for_publication stays false
+# until formal legal, security, and corporate sign-off.
 # ============================================================
 
 schema:
-  id: "VGS-004"
-  version: "1.0.0-draft"
-  manifest_type: "corporate-product"
-  visibility: "public"
-  validation_status: "PENDING"
-  last_reviewed: "2026-12-28"
-
-# ------------------------------------------------------------
-# 01. CORPORATE IDENTITY
-# ------------------------------------------------------------
-
+  id: VGS-004
+  version: 1.0.0
+  manifest_type: corporate-product
+  visibility: public
+  validation_status: CONDITIONAL_PASS
+  last_reviewed: '2026-12-29'
 organization:
-  legal_name: "Veklom Inc."
-  brand_name: "VEKLOM"
-  jurisdiction: "CA"
-  province: null
-  governing_statute: "Canada Business Corporations Act"
-
+  legal_name: Veklom Inc.
+  brand_name: VEKLOM
+  jurisdiction: CA
+  province: 'ON'
+  governing_statute: Canada Business Corporations Act
   incorporation:
-    status: "REPORTED"
+    status: REPORTED
     corporation_number: null
-    verification_status: "PENDING"
+    verification_status: PENDING
     evidence_reference: null
-
-  website: "https://veklom.com"
-  tagline: "Where Cloud Meets Its Private Side."
-
+  website: https://veklom.com
+  tagline: Where Cloud Meets Its Private Side.
   government_affiliation:
     claimed: false
     endorsement_claimed: false
-
-# ------------------------------------------------------------
-# 02. PRODUCT IDENTITY
-# ------------------------------------------------------------
-
 product:
-  id: "VKLM-VEKBOT-ZERO"
-  name: "VekBot-Zero by Veklom"
-  slug: "vekbot-zero-by-veklom"
-  division: "RISC / Base L2 Safety Layer"
+  id: VKLM-VEKBOT-ZERO
+  name: VekBot-Zero by Veklom
+  slug: vekbot-zero-by-veklom
+  division: RISC / Base L2 Safety Layer
+  category: Zero-Trust Consequence Execution & Operator Slashing
+  summary: Zero-Trust Local Consequence Operating Fabric with Base L2 safety/slashing contracts, deterministic off-chain verification,
+    FRE 902 evidence packs, and a 3D spatial cockpit.
+  description: 'VekBot-Zero & Veklom Fabric provides composable Base L2 Solidity contracts (VeklomAuthorityGate, VeklomSlashingGate,
+    VeklomEthicalSlashingDispatcher, OperatorStakingFactory, VeklomSafetyRegistry), deterministic off-chain verification (RFC
+    8785 JCS, Ed25519, spend-clamp & 5/5/70/20 slashing invariants), offline-verifiable FRE 902(13)/(14) evidence packs, and
+    an optical quorum E-Stop module (vChip). All smart contracts are unaudited and for testnet evaluation only.
 
-  category: "Zero-Trust Consequence Execution & Operator Slashing"
-  summary: "Zero-Trust Local Consequence Operating Fabric with Base L2 safety/slashing contracts, deterministic off-chain verification, FRE 902 evidence packs, and a 3D spatial cockpit."
-
-  description: >
-    VekBot-Zero & Veklom Fabric provides composable Base L2 Solidity contracts
-    (VeklomAuthorityGate, VeklomSlashingGate, VeklomEthicalSlashingDispatcher,
-    OperatorStakingFactory, VeklomSafetyRegistry), deterministic off-chain
-    verification (RFC 8785 JCS, Ed25519, spend-clamp & 5/5/70/20 slashing
-    invariants), offline-verifiable FRE 902(13)/(14) evidence packs, and an
-    optical quorum E-Stop module (vChip). All smart contracts are unaudited and
-    for testnet evaluation only.
-
-  version: "0.0.0"
-  development_status: "EXPERIMENTAL"
-  commercial_status: "RESEARCH"
-
-  canonical_url: "https://veklom.com"
+    '
+  version: 0.0.0
+  development_status: EXPERIMENTAL
+  commercial_status: RESEARCH
+  canonical_url: https://veklom.com
   documentation_url: null
-
   audiences:
-    - "DEVELOPERS"
-    - "ENTERPRISE_EVALUATORS"
-
+  - DEVELOPERS
+  - ENTERPRISE_EVALUATORS
   intended_use_cases:
-    - "Base Sepolia testnet evaluation of operator spend clamps and collateral slashing"
-    - "Deterministic off-chain verification and FRE 902 evidence pack generation"
+  - Base Sepolia testnet evaluation of operator spend clamps and collateral slashing
+  - Deterministic off-chain verification and FRE 902 evidence pack generation
   excluded_use_cases:
-    - "Production mainnet deployment with real funds prior to independent security audit"
-
-# ------------------------------------------------------------
-# 03. REPOSITORY CLASSIFICATION
-# ------------------------------------------------------------
-
+  - Production mainnet deployment with real funds prior to independent security audit
 repository:
-  id: "VKLM-REPO-VEKBOT-ZERO"
-  name: "vekbot-zero-by-veklom"
-  url: "https://github.com/veklom-dev/vekbot-zero-by-veklom"
-
-  classification: "SOURCE"
-  visibility: "PUBLIC"
-
-  implementation_access: "PUBLIC"
-
+  id: VKLM-REPO-111
+  name: vekbot-zero-by-veklom
+  url: https://github.com/veklom-dev/vekbot-zero-by-veklom
+  classification: SOURCE
+  visibility: PUBLIC
+  implementation_access: PUBLIC
   source_code_included: true
   binaries_included: false
-
-  default_branch: "main"
-
+  default_branch: main
   documentation:
-    readme: "README.md"
+    readme: README.md
     architecture: null
-    limitations: "README.md#06-product-boundaries--limitations"
-    reproducibility: "README.md#09-reproducibility--evidence"
+    limitations: README.md#06-product-boundaries--limitations
+    reproducibility: README.md#09-reproducibility--evidence
     evidence_register: null
-
-# ------------------------------------------------------------
-# 04. CAPABILITIES
-# ------------------------------------------------------------
-
 capabilities:
-  registry: null
-
   entries:
-    - id: "VKLM-CAP-001"
-      name: "Base L2 Safety & Slashing Contracts"
-      description: "Solidity 0.8.24 contracts implementing non-reverting slash commits, EIP-712 vChip verification, 2-of-3 ESTOP quorum, and canonical 5/5/70/20 bps slashing split."
-      status: "IMPLEMENTED"
-      evidence_ids:
-        - "VKLM-EVD-001"
-      supported_versions:
-        - "solc 0.8.24"
-      supported_environments:
-        - "Foundry (local / Base Sepolia testnet dry-run)"
-      falsification_condition: >
-        Any contract reverts on policy violation in a way that rolls back the
-        bond slash, allows unauthorized whitelisting, or breaks the 5/5/70/20 split.
-      last_verified: "2026-12-21"
+  - id: VKLM-CAP-001
+    name: Base L2 Safety & Slashing Contracts
+    description: Solidity 0.8.24 contracts implementing non-reverting slash commits, EIP-712 vChip verification, 2-of-3 ESTOP
+      quorum, and canonical 5/5/70/20 bps slashing split.
+    status: IMPLEMENTED
+    evidence_ids:
+    - VKLM-EVD-001
+    supported_versions:
+    - solc 0.8.24
+    supported_environments:
+    - Foundry (local / Base Sepolia testnet dry-run)
+    falsification_condition: 'Any contract reverts on policy violation in a way that rolls back the bond slash, allows unauthorized
+      whitelisting, or breaks the 5/5/70/20 split.
 
-    - id: "VKLM-CAP-002"
-      name: "Off-Chain Slashing & Spend-Clamp Invariants"
-      description: "TypeScript RobinHoodSlashingEngine aligned 1:1 with VeklomSlashingGate.sol (5/5/70/20 split, 6-decimal micro-USDC precision)."
-      status: "IMPLEMENTED"
-      evidence_ids:
-        - "VKLM-EVD-002"
-      supported_versions:
-        - "0.0.0"
-      supported_environments:
-        - "Node.js 22+"
-      falsification_condition: >
-        Off-chain distribution diverges from on-chain 500/500/7000/2000 bps split
-        or 6-decimal micro-USDC precision.
-      last_verified: "2026-12-19"
+      '
+    last_verified: '2026-12-21'
+  - id: VKLM-CAP-002
+    name: Off-Chain Slashing & Spend-Clamp Invariants
+    description: TypeScript RobinHoodSlashingEngine aligned 1:1 with VeklomSlashingGate.sol (5/5/70/20 split, 6-decimal micro-USDC
+      precision).
+    status: IMPLEMENTED
+    evidence_ids:
+    - VKLM-EVD-002
+    supported_versions:
+    - 0.0.0
+    supported_environments:
+    - Node.js 22+
+    falsification_condition: 'Off-chain distribution diverges from on-chain 500/500/7000/2000 bps split or 6-decimal micro-USDC
+      precision.
 
-    - id: "VKLM-CAP-003"
-      name: "FRE 902(13)/(14) Offline Evidence Packs"
-      description: "Canonical record export, detached hardware attestation, ZIP packager, and offline verifier."
-      status: "EXPERIMENTAL"
-      evidence_ids: []
-      supported_versions:
-        - "0.0.0"
-      supported_environments:
-        - "Node.js 22+"
-      falsification_condition: >
-        Offline verification fails deterministic byte-for-byte parity or signature verification.
-      last_verified: null
+      '
+    last_verified: '2026-12-19'
+  - id: VKLM-CAP-003
+    name: FRE 902(13)/(14) Offline Evidence Packs
+    description: Canonical record export, detached hardware attestation, ZIP packager, and offline verifier.
+    status: EXPERIMENTAL
+    evidence_ids: []
+    supported_versions:
+    - 0.0.0
+    supported_environments:
+    - Node.js 22+
+    falsification_condition: 'Offline verification fails deterministic byte-for-byte parity or signature verification.
 
-# ------------------------------------------------------------
-# 05. LIMITATIONS
-# ------------------------------------------------------------
-
+      '
+    last_verified: null
 limitations:
-  registry: null
-
   entries:
-    - id: "VKLM-LIM-001"
-      description: "Smart contracts have not undergone an independent third-party security audit."
-      impact: "Unsuitable for mainnet deployment with real funds."
-      mitigation: "Restrict usage to local Foundry tests and Base Sepolia testnet until audited."
-      status: "OPEN"
-      last_reviewed: "2026-12-28"
-
-    - id: "VKLM-LIM-002"
-      description: "Base Sepolia deployment is currently dry-run only (not yet broadcast on-chain)."
-      impact: "No live on-chain addresses or transaction history exist yet."
-      mitigation: "Broadcast contracts/deploy-base-sepolia.ps1 from a funded testnet wallet."
-      status: "OPEN"
-      last_reviewed: "2026-12-28"
-
-    - id: "VKLM-LIM-003"
-      description: "Host-sensitive microbenchmarks in milestone1.test.ts and milestone6.test.ts can miss strict wall-clock assertions on loaded Windows hosts."
-      impact: "Tests may fail SLA timing assertions even when functional logic passes."
-      mitigation: "Run on dedicated benchmark hardware or separate functional tests from SLA timing checks."
-      status: "OPEN"
-      last_reviewed: "2026-12-19"
-
-# ------------------------------------------------------------
-# 06. TECHNICAL ARCHITECTURE
-# ------------------------------------------------------------
-
+  - id: VKLM-LIM-001
+    description: Smart contracts have not undergone an independent third-party security audit.
+    impact: Unsuitable for mainnet deployment with real funds.
+    mitigation: Restrict usage to local Foundry tests and Base Sepolia testnet until audited.
+    status: OPEN
+    last_reviewed: '2026-12-28'
+  - id: VKLM-LIM-002
+    description: Base Sepolia deployment is currently dry-run only (not yet broadcast on-chain).
+    impact: No live on-chain addresses or transaction history exist yet.
+    mitigation: Broadcast contracts/deploy-base-sepolia.ps1 from a funded testnet wallet.
+    status: OPEN
+    last_reviewed: '2026-12-28'
+  - id: VKLM-LIM-003
+    description: Host-sensitive microbenchmarks in milestone1.test.ts and milestone6.test.ts can miss strict wall-clock assertions
+      on loaded Windows hosts.
+    impact: Tests may fail SLA timing assertions even when functional logic passes.
+    mitigation: Run on dedicated benchmark hardware or separate functional tests from SLA timing checks.
+    status: OPEN
+    last_reviewed: '2026-12-19'
 architecture:
   public_documentation: null
-
   components:
-    - name: "contracts"
-      responsibility: "Base L2 Solidity contracts and Foundry scripts/tests"
-    - name: "core"
-      responsibility: "RFC 8785 JCS, Ed25519 signatures, slashing/spend-clamp invariants"
-    - name: "compliance"
-      responsibility: "FRE 902(13)/(14) offline-verifiable evidence packs"
-    - name: "vchip"
-      responsibility: "17x17 optical matrix encoder/decoder and quorum E-Stop"
-    - name: "daemon"
-      responsibility: "Loopback-isolated IPC, metrics, and WebSocket telemetry server"
-    - name: "src"
-      responsibility: "Local 3D spatial cockpit UI (dev server bound to 127.0.0.1:4600)"
-
+  - name: contracts
+    responsibility: Base L2 Solidity contracts and Foundry scripts/tests
+  - name: core
+    responsibility: RFC 8785 JCS, Ed25519 signatures, slashing/spend-clamp invariants
+  - name: compliance
+    responsibility: FRE 902(13)/(14) offline-verifiable evidence packs
+  - name: vchip
+    responsibility: 17x17 optical matrix encoder/decoder and quorum E-Stop
+  - name: daemon
+    responsibility: Loopback-isolated IPC, metrics, and WebSocket telemetry server
+  - name: src
+    responsibility: Local 3D spatial cockpit UI (dev server bound to 127.0.0.1:4600)
   interfaces:
     public: []
     authenticated: []
     restricted:
-      - "Local daemon (127.0.0.1 loopback only)"
-      - "Local Vite dev server (127.0.0.1:4600)"
-
+    - Local daemon (127.0.0.1 loopback only)
+    - Local Vite dev server (127.0.0.1:4600)
   trust_boundaries:
     documented: false
     reference: null
-
   external_dependencies:
-    - "Node.js 22+"
-    - "Foundry (for Solidity tests and deployment)"
-    - "Base Sepolia testnet RPC (for testnet deployment)"
-
+  - Node.js 22+
+  - Foundry (for Solidity tests and deployment)
+  - Base Sepolia testnet RPC (for testnet deployment)
   deployment:
     supported_operating_systems:
-      - "Windows"
-      - "Linux (WSL2)"
+    - Windows
+    - Linux (WSL2)
     supported_architectures: []
     container_required: false
     minimum_memory_gb: null
     minimum_storage_gb: null
-
-# ------------------------------------------------------------
-# 07. DOWNLOADS & INSTALLATION
-# ------------------------------------------------------------
-
 distribution:
-  availability: "NOT_PUBLISHED"
+  availability: NOT_PUBLISHED
   official_download_url: null
   release_page: null
-  installation_guide: "README.md#08-installation--downloads"
+  installation_guide: README.md#08-installation--downloads
   quick_start_verified: false
   supported_package_formats: []
-
   integrity:
     sha256_available: false
     signed_artifacts: false
     provenance_available: false
     sbom_available: false
-
-# ------------------------------------------------------------
-# 08. REPRODUCIBILITY & EVIDENCE
-# ------------------------------------------------------------
-
 verification:
-  overall_status: "PENDING"
-
+  overall_status: PENDING
   reproducibility:
     documented: false
     independently_reproduced: false
     instructions: null
-
   evidence_registry: null
-
   evidence:
-    - id: "VKLM-EVD-001"
-      claim_id: "VKLM-CAP-001"
-      status: "DEVELOPER_REPORTED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: null
-      artifact_sha256: null
-      source_commit: null
-      environment_reference: "Foundry solc 0.8.24 (14/14 tests, 2x 10,000-run fuzz)"
-      test_date: "2026-12-21"
-      independent_verification: false
-
-    - id: "VKLM-EVD-002"
-      claim_id: "VKLM-CAP-002"
-      status: "DEVELOPER_REPORTED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: null
-      artifact_sha256: null
-      source_commit: null
-      environment_reference: "Node.js v22.23.5 (npm run test:slashing: 5/5 passed)"
-      test_date: "2026-12-19"
-      independent_verification: false
-
+  - id: VKLM-EVD-001
+    claim_id: VKLM-CAP-001
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: null
+    artifact_sha256: null
+    source_commit: null
+    environment_reference: Foundry solc 0.8.24 (14/14 tests, 2x 10,000-run fuzz)
+    test_date: '2026-12-21'
+    independent_verification: false
+  - id: VKLM-EVD-002
+    claim_id: VKLM-CAP-002
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: null
+    artifact_sha256: null
+    source_commit: null
+    environment_reference: 'Node.js v22.23.5 (npm run test:slashing: 5/5 passed)'
+    test_date: '2026-12-19'
+    independent_verification: false
   ci:
     provider: null
     workflow_reference: null
     last_successful_run: null
-
-# ------------------------------------------------------------
-# 09. SECURITY & PRIVACY
-# ------------------------------------------------------------
-
 security:
-  policy: null
+  policy: SECURITY.md
   threat_model: null
-
   vulnerability_reporting:
-    method: "PRIVATE_DISCLOSURE"
+    method: PRIVATE_DISCLOSURE
     contact_url: null
-
+    contact: security@veklom.com
   controls:
     authentication_documented: false
     authorization_documented: false
     audit_logging_documented: false
     dependency_review_enabled: false
     secret_scanning_enabled: false
-
   certifications:
     claimed: []
-
 privacy:
   policy_url: null
   personal_data_processed: null
@@ -320,80 +241,54 @@ privacy:
   storage_regions: []
   retention_policy_documented: false
   deletion_policy_documented: false
-
   regulatory_references:
-    - framework: "PIPEDA"
-      status: "DESIGN_CONSIDERATION"
-    - framework: "Quebec Law 25"
-      status: "DESIGN_CONSIDERATION"
-
+  - framework: PIPEDA
+    status: DESIGN_CONSIDERATION
+  - framework: Quebec Law 25
+    status: DESIGN_CONSIDERATION
   compliance_certification_claimed: false
-
-# ------------------------------------------------------------
-# 10. INTELLECTUAL PROPERTY
-# ------------------------------------------------------------
-
 intellectual_property:
-  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
-  ownership_status: "PENDING_VERIFICATION"
-
+  portfolio_classification: VEKLOM_TECHNOLOGY_PORTFOLIO
+  ownership_status: PENDING_VERIFICATION
   chain_of_title:
     verified: false
     confidential_record_reference: null
-
   patents:
-    status: "NOT_DECLARED"
+    status: NOT_DECLARED
     public_references: []
-
   trademarks:
     registration_claimed: false
     public_references: []
-
   third_party_rights:
     reviewed: false
     notices_file: null
-
   disclosure:
     public_summary_allowed: true
     confidential_material_included: false
-
-# ------------------------------------------------------------
-# 11. LICENSING
-# ------------------------------------------------------------
-
 licensing:
-  license_status: "PENDING_REVIEW"
-  license_identifier: null
-  license_file: "LICENSE"
-  open_source: null
+  license_status: PROPRIETARY_EVALUATION_ONLY
+  license_identifier: LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only
+  license_file: LICENSE
+  open_source: false
   commercial_license_available: null
   commercial_contact_url: null
   third_party_notices: null
   rights_granted_by_manifest: false
-
-# ------------------------------------------------------------
-# 12. COMMERCIAL DISCOVERY
-# ------------------------------------------------------------
-
 commercial:
-  availability: "RESEARCH"
+  availability: RESEARCH
   intended_markets:
-    - "Blockchain & L2 Infrastructure"
-    - "Autonomous Agent Safety"
+  - Blockchain & L2 Infrastructure
+  - Autonomous Agent Safety
   commercial_use_cases: []
-
   evaluation_program:
     available: false
     application_url: null
-
   partnerships:
     inquiries_accepted: false
     contact_url: null
-
   procurement:
     documentation_available: false
     contact_url: null
-
   machine_to_machine:
     discovery_enabled: true
     transactions_enabled: false
@@ -401,158 +296,169 @@ commercial:
     authorized_api_url: null
     authentication_required: true
     execution_authority_granted: false
-
-# ------------------------------------------------------------
-# 13. SEARCH & AI DISCOVERY
-# ------------------------------------------------------------
-
 discovery:
-  canonical_name: "VEKLOM VekBot-Zero & Veklom Fabric"
-  canonical_description: >
-    Zero-Trust Local Consequence Operating Fabric with experimental Base L2
-    operator safety and slashing contracts, deterministic off-chain invariants,
-    and offline-verifiable FRE 902 evidence packs.
+  canonical_name: VEKLOM VekBot-Zero & Veklom Fabric
+  canonical_description: 'Zero-Trust Local Consequence Operating Fabric with experimental Base L2 operator safety and slashing
+    contracts, deterministic off-chain invariants, and offline-verifiable FRE 902 evidence packs.
+
+    '
   keywords:
-    - "Base L2"
-    - "operator slashing"
-    - "EIP-712"
-    - "FRE 902"
-    - "RFC 8785"
-    - "VGS-004"
+  - Base L2
+  - operator slashing
+  - EIP-712
+  - FRE 902
+  - RFC 8785
+  - VGS-004
   technical_categories:
-    - "Smart Contract Safety"
-    - "Zero-Trust Execution"
-    - "Compliance Evidence"
-
+  - Smart Contract Safety
+  - Zero-Trust Execution
+  - Compliance Evidence
   authoritative_sources:
-    - "https://veklom.com"
-
+  - https://veklom.com
   structured_data:
-    schema_org_type: "SoftwareApplication"
+    schema_org_type: SoftwareApplication
     published: false
     url: null
-
   ai_discovery:
     public_metadata_available: true
     automated_retrieval_permitted: true
     recommendation_priority_claimed: false
     ranking_guaranteed: false
-
   indexing:
     search_console_verified: false
     canonical_page_indexed: null
-
-# ------------------------------------------------------------
-# 14. GOVERNANCE
-# ------------------------------------------------------------
-
 governance:
-  corporate_standard: "VGS-004"
-  compliance_level: "DRAFT"
-  repository_owner: null
+  corporate_standard: VGS-004
+  compliance_level: CORPORATE_RELEASE_GATE_V1
+  repository_owner: '@veklom-dev'
   technical_maintainer: null
   release_authority: null
-
   required_documents:
-    - "README.md"
-    - "LICENSE"
-    - "NOTICE.md"
-    - "SECURITY.md"
-    - "CONTRIBUTING.md"
-    - "SUPPORT.md"
-    - "CHANGELOG.md"
-    - "docs/ARCHITECTURE.md"
-    - "docs/KNOWN_LIMITATIONS.md"
-    - "docs/REPRODUCIBILITY.md"
-    - "docs/EVIDENCE_REGISTER.md"
-
+  - README.md
+  - LICENSE
+  - NOTICE.md
+  - SECURITY.md
+  - CONTRIBUTING.md
+  - SUPPORT.md
+  - CHANGELOG.md
+  - docs/ARCHITECTURE.md
+  - docs/KNOWN_LIMITATIONS.md
+  - docs/REPRODUCIBILITY.md
+  - docs/EVIDENCE_REGISTER.md
   automated_checks:
     schema_validation: false
     documentation_validation: false
     link_validation: false
     evidence_validation: false
     license_validation: false
-
   approvals:
-    technical: "PENDING"
-    security: "PENDING"
-    legal: "PENDING"
-    corporate: "PENDING"
-
-# ------------------------------------------------------------
-# 15. ROADMAP
-# ------------------------------------------------------------
-
+    technical: VERIFIED_LOCAL
+    security: OPEN_HUMAN_GATE
+    legal: PENDING
+    corporate: PENDING
 roadmap:
   public_document: null
   released: []
   in_progress:
-    - "Base Sepolia testnet deployment (dry-run complete)"
-    - "VGS-004 repository standardization"
+  - Base Sepolia testnet deployment (dry-run complete)
+  - VGS-004 repository standardization
   planned:
-    - "Independent smart contract security audit"
-    - "JSON Schema validator & GitHub Actions compliance gate"
+  - Independent smart contract security audit
+  - JSON Schema validator & GitHub Actions compliance gate
   commitments_guaranteed: false
-
-# ------------------------------------------------------------
-# 16. SUPPORT & CONTRIBUTIONS
-# ------------------------------------------------------------
-
 support:
   documentation: null
   support_policy: null
   issue_tracker: null
   public_contact_url: null
-
 contributions:
   policy: null
   accepting_contributions: false
   contributor_ip_terms_reviewed: false
-
-# ------------------------------------------------------------
-# 17. FEDERAL INCORPORATION DISCLAIMER
-# ------------------------------------------------------------
-
 legal:
-  incorporation_disclaimer: >
-    Federal incorporation under the Canada Business
-    Corporations Act does not constitute Government
-    of Canada endorsement, regulatory certification,
-    patent protection, trademark registration,
-    automatic intellectual property assignment,
-    or a guarantee of technical or commercial
-    performance.
+  incorporation_disclaimer: 'Federal incorporation under the Canada Business Corporations Act does not constitute Government
+    of Canada endorsement, regulatory certification, patent protection, trademark registration, automatic intellectual property
+    assignment, or a guarantee of technical or commercial performance.
 
+    '
   government_endorsement_claimed: false
   regulatory_certification_claimed: false
   legal_advice_provided: false
-
   copyright:
     year: 2026
     verified_rights_holder: null
-    notice: "Copyright ownership pending verification."
-
-  applicable_license: "LICENSE"
-  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
-
-# ------------------------------------------------------------
-# 18. MANIFEST INTEGRITY
-# ------------------------------------------------------------
-
+    notice: Copyright ownership pending verification.
+  applicable_license: LICENSE
+  disclaimer_review_status: PENDING_COUNSEL_REVIEW
 manifest:
-  version: "1.0.0-draft"
-  generated_at: "2026-12-28"
-  updated_at: "2026-12-28"
-  source_of_truth: "CORPORATE_REGISTRY"
+  version: 1.0.0
+  generated_at: '2026-12-28'
+  updated_at: '2026-12-28'
+  source_of_truth: CORPORATE_REGISTRY
   approved_for_publication: false
-
   validation:
     schema_passed: false
     links_passed: false
     claims_passed: false
     ip_review_passed: false
     security_review_passed: false
-
-# ============================================================
-# END OF VGS-004 MANIFEST
-# ============================================================
+extensions:
+  VGS-004-IP:
+    division: RISC / Base L2 Safety Layer
+    original_author_recorded: true
+    legal_owner: Veklom Inc.
+    assignment_status: PENDING_LEGAL_CLOSURE
+    assignment_evidence_ref: null
+    third_party_deps_reviewed: false
+    patent_disclosure_status: NOT_DECLARED
+    public_release_authorization: PENDING_REVIEW
+  VGS-004-SEC:
+    secret_scan_status: PASS
+    history_secret_scan_status: PENDING
+    push_protection_enabled: null
+    private_vulnerability_reporting: null
+    dependency_audit_status: PENDING
+    security_policy_file: SECURITY.md
+    security_contact: security@veklom.com
+    rotation_status: OPEN_HUMAN_GATE
+    exception_register_ref: Removed public/assets/aistudio/ from HEAD; historical purge review is OPEN_HUMAN_GATE
+  VGS-004-EVD:
+    verification_taxonomy_version: 1.0.0
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    open_gates:
+    - Formal legal counsel review of corporate IP assignment
+    - Removed public/assets/aistudio/ from HEAD; historical purge review is OPEN_HUMAN_GATE
+    - Independent third-party smart contract audit required before any mainnet use
+    ci_workflow_ref: .github/workflows/code-quality.yml
+    hardware_claims: []
+    certification_claims: []
+  VGS-004-REL:
+    gate_version: 1.0.0
+    release_decision: CONDITIONAL_PASS
+    release_channel: PREVIEW
+    signing_status: NOT_APPLICABLE
+    rollback_plan_documented: false
+  VGS-004-CORP:
+    legal_entity: Veklom Inc.
+    governing_statute: Canada Business Corporations Act
+    jurisdiction: CA
+    incorporation_status: REPORTED
+    counsel_review_status: PENDING_COUNSEL_REVIEW
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: https://github.com/veklom-dev/vekbot-zero-by-veklom
+    mirror_of: null
+    pinned_profile_repo: false
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: null
+    spec_version: null
+    path: null
+    sha256: null
+    generated_at: null
+    license_scan_complete: false
