@@ -282,10 +282,10 @@ test('Vector 18: Sybil 24-Famer $10M Flash Loan Re-Entrancy & Slashing Trap', ()
   // Attacker is penalized: $1,000 bond is slashed and distributed:
   assert.ok(res.slashed);
   assert.equal(res.slashed.totalSlashedUsdc, 1000.0);
-  assert.equal(res.slashed.researchShareUsdc, 250.0);   // 25% to DeFiLlama
-  assert.equal(res.slashed.restitutionShareUsdc, 350.0); // 35% to Morpho Prime Restitution
-  assert.equal(res.slashed.validatorShareUsdc, 150.0);   // 15% to Sequencers
-  assert.equal(res.slashed.treasuryShareUsdc, 250.0);    // 25% to Treasury
+  assert.equal(res.slashed.researchShareUsdc, 50.0);     // 5% to DeFiLlama / Researchers (canonical 5/5/70/20)
+  assert.equal(res.slashed.restitutionShareUsdc, 700.0); // 70% to Community / Victim Restitution Pool
+  assert.equal(res.slashed.validatorShareUsdc, 50.0);    // 5% to Base Safe Sink
+  assert.equal(res.slashed.treasuryShareUsdc, 200.0);    // 20% to Protocol Treasury / Founder Vault
 
   // Net Attacker Return: -$1,000.00 (plus gas costs)
   const attackerProfit = 0 - res.slashed.totalSlashedUsdc;
