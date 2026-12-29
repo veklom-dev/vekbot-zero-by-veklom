@@ -1,3 +1,5 @@
+> **Smart-Contract Warning — TESTNET-ONLY & UNAUDITED:** All Solidity contracts in this repository (`contracts/src/*.sol`) are **TESTNET-ONLY & UNAUDITED** (Base Sepolia chain ID `84532` / local evaluation only). Do not deploy with real mainnet funds prior to an independent third-party security audit.
+
 <div align="center">
   <img src="./assets/veklom-logo.svg" alt="VEKLOM" width="240" />
 
@@ -33,7 +35,7 @@
 | Development Status | EXPERIMENTAL |
 | Verification Status | DEVELOPER_REPORTED (Independent Audit Pending) |
 | Ownership Status | PENDING_VERIFICATION |
-| License | Apache-2.0 (see SPDX headers in `contracts/src/*.sol`) |
+| License | See [`LICENSE`](./LICENSE) (All Rights Reserved — Evaluation & Discovery Only; `contracts/src/*.sol` retain existing SPDX headers pending formal legal review) |
 | Maintainer | anthony@veklom.com |
 | Last Reviewed | 2026-12-28 |
 

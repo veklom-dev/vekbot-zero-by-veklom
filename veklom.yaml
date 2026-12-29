@@ -363,8 +363,8 @@ intellectual_property:
 
 licensing:
   license_status: "PENDING_REVIEW"
-  license_identifier: "Apache-2.0"
-  license_file: null
+  license_identifier: null
+  license_file: "LICENSE"
   open_source: null
   commercial_license_available: null
   commercial_contact_url: null
@@ -532,7 +532,7 @@ legal:
     verified_rights_holder: null
     notice: "Copyright ownership pending verification."
 
-  applicable_license: "Apache-2.0 (see SPDX headers in contracts/src/*.sol)"
+  applicable_license: "LICENSE"
   disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
 
 # ------------------------------------------------------------
