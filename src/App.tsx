@@ -48,6 +48,7 @@ import {
 } from './components/factory/types.ts';
 import { VerificationAtlasModal } from './components/hud/VerificationAtlasModal.tsx';
 import { EvidenceArchiveModal } from './components/hud/EvidenceArchiveModal.tsx';
+import { VekbotZeroEcosystemLanding } from './components/VekbotZeroEcosystemLanding.tsx';
 
 const DAILY_LIMIT_USD = 1000;
 const STORAGE_KEY = 'veklom_command_factory_prefs_v2';
@@ -100,7 +101,7 @@ function downloadTextFile(filename: string, content: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function App() {
+function VekbotZeroCockpit({ onBackToEcosystem }: { onBackToEcosystem?: () => void }) {
   const hashBlueprint = useMemo(
     () => (typeof window !== 'undefined' ? decodeBlueprintFromHash(window.location.hash) : null),
     []
@@ -968,6 +969,15 @@ export default function App() {
       {/* Sleek 3-Zone Top Bar */}
       <header className="h-14 shrink-0 px-5 border-b border-white/10 bg-[#080a0f]/95 backdrop-blur-md flex items-center justify-between gap-4 z-40">
         <div className="flex items-center gap-3 min-w-0">
+          {onBackToEcosystem && (
+            <button
+              type="button"
+              onClick={onBackToEcosystem}
+              className="px-2.5 py-1 rounded border border-cyan-500/40 bg-cyan-950/30 hover:border-cyan-300 text-cyan-300 text-xs font-mono cursor-pointer shrink-0"
+            >
+              ← Ecosystem
+            </button>
+          )}
           <span className="text-[15px] font-bold tracking-tight text-white whitespace-nowrap shrink-0">
             Veklom
           </span>
@@ -1134,4 +1144,12 @@ export default function App() {
       />
     </div>
   );
+}
+
+export default function App() {
+  const [showCockpit, setShowCockpit] = useState(false);
+  if (showCockpit) {
+    return <VekbotZeroCockpit onBackToEcosystem={() => setShowCockpit(false)} />;
+  }
+  return <VekbotZeroEcosystemLanding onOpenCockpit={() => setShowCockpit(true)} />;
 }

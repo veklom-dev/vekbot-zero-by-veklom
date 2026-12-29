@@ -24,18 +24,23 @@ export const EvidenceArchiveModal: React.FC<EvidenceArchiveModalProps> = ({ isOp
   const handleDownloadZip = async () => {
     setIsPackaging(true);
 
-    try {
-      // First attempt: fetch certified bundle directly from daemon flight-log route
-      const res = await fetch('/api/v1/flight-log/certificate-zip').catch(() => null);
-      if (res && res.ok) {
-        const blob = await res.blob();
-        triggerDownload(blob, `Veklom_FRE902_Evidence_Bundle_Epoch${epoch}.zip`);
-        setDownloaded(true);
-        setIsPackaging(false);
-        return;
+    const isLocal =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (isLocal) {
+      try {
+        // First attempt: fetch certified bundle directly from daemon flight-log route
+        const res = await fetch('/api/v1/flight-log/certificate-zip').catch(() => null);
+        if (res && res.ok) {
+          const blob = await res.blob();
+          triggerDownload(blob, `Veklom_FRE902_Evidence_Bundle_Epoch${epoch}.zip`);
+          setDownloaded(true);
+          setIsPackaging(false);
+          return;
+        }
+      } catch {
+        // Fallback to client generation
       }
-    } catch {
-      // Fallback to client generation
     }
 
     // Client-side deterministic RFC 8785 canonical record generation

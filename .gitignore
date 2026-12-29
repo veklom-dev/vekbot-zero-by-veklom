@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+.test_falsifier*
+.test_gnomledger/
+.test_virtualdb/
+.veklom-artifacts/
